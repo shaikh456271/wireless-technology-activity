@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wireless Technology Matching Challenge</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f4f6f8; padding:20px; }
+h1 { text-align:center; }
+.container { display:flex; justify-content:space-between; gap:20px; }
+.column { width:30%; background:#fff; padding:15px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+.card { padding:10px; margin:8px 0; background:#bbdefb; border-radius:8px; cursor:grab; }
+.dropzone { min-height:60px; padding:10px; margin:10px 0; border:2px dashed #64b5f6; border-radius:8px; }
+.correct { background:#c8e6c9 !important; }
+</style>
+</head>
+<body>
+
+<h1>📡 Wireless Technology Matching Challenge</h1>
+<p style="text-align:center;">
+Step 1: Match each technology with its correct definition. <br>
+Step 2: Match the same technology with the correct daily-life example.
+</p>
+
+<div class="container">
+
+  <div class="column">
+    <h3>Wireless Technologies</h3>
+    <div class="card" draggable="true" id="infrared">Infrared (IR)</div>
+    <div class="card" draggable="true" id="bluetooth">Bluetooth</div>
+    <div class="card" draggable="true" id="wifi">Wi-Fi</div>
+  </div>
+
+  <div class="column">
+    <h3>Definitions</h3>
+    <div class="dropzone" data-match="wifi">🟢 Used to connect devices to the internet and works over longer distances, even through walls.</div>
+    <div class="dropzone" data-match="infrared">🔴 Works only over a very short distance and needs direct line-of-sight between devices.</div>
+    <div class="dropzone" data-match="bluetooth">🔵 Connects nearby devices wirelessly within a short range.</div>
+  </div>
+
+  <div class="column">
+    <h3>Daily Life Examples (Jumbled)</h3>
+
+    <div class="dropzone" data-match="wifi">📱 Watching YouTube on Tablet</div>
+    <div class="dropzone" data-match="infrared">📺 TV Remote</div>
+    <div class="dropzone" data-match="bluetooth">⌚ Smart Watch</div>
+    <div class="dropzone" data-match="wifi">💻 Online Classes</div>
+    <div class="dropzone" data-match="infrared">❄️ AC Remote</div>
+    <div class="dropzone" data-match="bluetooth">✏️ Stylus (Apple Pencil)</div>
+    <div class="dropzone" data-match="wifi">📶 Home Router / Modem</div>
+    <div class="dropzone" data-match="bluetooth">🎧 Wireless Earbuds</div>
+
+  </div>
+
+</div>
+
+<script>
+const cards = document.querySelectorAll('.card');
+const zones = document.querySelectorAll('.dropzone');
+
+cards.forEach(card => {
+  card.addEventListener('dragstart', e => {
+    e.dataTransfer.setData('text', e.target.id);
+  });
+});
+
+zones.forEach(zone => {
+  zone.addEventListener('dragover', e => e.preventDefault());
+  zone.addEventListener('drop', e => {
+    const id = e.dataTransfer.getData('text');
+    if (zone.dataset.match === id) {
+      zone.classList.add('correct');
+      zone.innerHTML += " ✔ Correct";
+    } else {
+      alert("Think again and try matching correctly 🙂");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
